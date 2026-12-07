@@ -73,3 +73,78 @@ http://localhost:8080
 ## Author
 
 Built as part of the SkillMe DevOps Internship – Week 1.
+
+
+## Week 2 - Docker Compose Setup
+
+### Project Overview
+
+Infraguard is a Docker Compose-based microservices project consisting of three services:
+
+- **Web:** Flask application that displays random quotes and provides a quote submission form.
+- **Quotes API:** Flask REST API that retrieves and stores quotes.
+- **Database:** PostgreSQL database for persistent quote storage.
+
+### Technologies Used
+
+- Docker
+- Docker Compose
+- Python
+- Flask
+- PostgreSQL
+- HTML and CSS
+
+### Environment Setup
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Add your database credentials:
+
+- POSTGRES_DB
+- POSTGRES_USER
+- POSTGRES_PASSWORD
+
+### Run the Project
+
+Start all services:
+
+```bash
+docker compose up --build -d
+```
+
+Check service status:
+
+```bash
+docker compose ps
+```
+
+Open the web application:
+
+http://localhost:8080
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /quote | Retrieve a random quote |
+| POST | /quote | Add a new quote |
+| GET | /health | Check API health |
+
+### Database Persistence
+
+PostgreSQL uses a named Docker volume called `postgres_data` to preserve quotes when containers are stopped and recreated.
+
+Stop services:
+
+```bash
+docker compose down
+```
+
+Restart services:
+
+```bash
+docker compose up --build -d
+```
+
+The database data remains available because the named volume is preserved.
+

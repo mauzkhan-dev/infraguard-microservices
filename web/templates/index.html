@@ -11,17 +11,25 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
         }
+
         .card {
             background: white;
             padding: 40px;
             border-radius: 15px;
             text-align: center;
             max-width: 500px;
+            width: 100%;
             box-shadow: 0 5px 20px #0001;
         }
+
         h1 { color: #263b63; }
+
         p { font-size: 20px; color: #444; }
+
         button {
             padding: 12px 25px;
             background: #263b63;
@@ -30,8 +38,28 @@
             border-radius: 7px;
             cursor: pointer;
         }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .message {
+            color: #16803c;
+            font-size: 15px;
+        }
+
+        .divider {
+            margin: 30px 0;
+            border-top: 1px solid #eee;
+        }
     </style>
 </head>
+
 <body>
     <div class="card">
         <h1>Daily Inspiration</h1>
@@ -43,8 +71,33 @@
             <p>{{ error }}</p>
         {% endif %}
 
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
         <br><br>
         <button onclick="location.reload()">New Quote</button>
+
+        <div class="divider"></div>
+
+        <h2>Submit Your Own Quote</h2>
+
+        <form action="/add-quote" method="POST">
+            <input
+                type="text"
+                name="text"
+                placeholder="Enter your quote"
+                required
+            >
+
+            <input
+                type="text"
+                name="author"
+                placeholder="Author name (optional)"
+            >
+
+            <button type="submit">Submit Quote</button>
+        </form>
     </div>
 </body>
 </html>
