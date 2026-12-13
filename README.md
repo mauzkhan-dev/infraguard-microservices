@@ -148,3 +148,48 @@ docker compose up --build -d
 
 The database data remains available because the named volume is preserved.
 
+## Week 3 — Nginx Gateway & Handling Failures
+
+### Overview
+Added an Nginx reverse proxy as the single entry point for the InfraGuard microservices application.
+
+### Architecture
+- Nginx: Routes incoming traffic on port `8080`.
+- Web: Flask frontend, accessible through Nginx.
+- Quotes API: Flask REST API, accessible through `/api/`.
+- PostgreSQL: Persistent database using a Docker named volume.
+
+### Key Implementations
+- Added a custom `nginx.conf` reverse proxy configuration.
+- Removed direct host port mappings from Web and Quotes API.
+- Published only Nginx on port `8080`.
+- Added restart policies and healthchecks.
+- Configured Web to handle API connection failures with a friendly message.
+- Added JSON validation for empty quotes (HTTP 400).
+- Added database error handling (HTTP 500).
+- Verified successful quote creation (HTTP 201).
+- Tested API failure, database failure, and service recovery.
+
+### Run the Project
+
+```bash
+docker compose up --build -d
+```
+
+Open: `http://localhost:8080`
+
+Check services:
+
+```bash
+docker compose ps
+```
+
+Stop the project:
+
+```bash
+docker compose down
+```
+
+### Technologies
+Docker, Docker Compose, Nginx, Python, Flask, PostgreSQL, Git, and GitHub.
+

@@ -20,7 +20,7 @@ def home():
         error = None
     except requests.RequestException:
         quote = None
-        error = "Could not connect to Quotes API."
+        error = "Quotes are unavailable right now. Please try again later."
 
     message = request.args.get("message")
 

@@ -96,31 +96,42 @@ def add_quote():
     author = data.get("author", "Unknown").strip() or "Unknown"
 
     if not text:
-        return jsonify({"error": "Quote text is required"}), 400
+        return jsonify({
+            "error": "Quote text is required."
+        }), 400
 
-    connection = get_connection()
+    connection = None
 
-    with connection:
-        with connection.cursor() as cursor:
-            cursor.execute(
-                """
-                INSERT INTO quotes (text, author)
-                VALUES (%s, %s)
-                RETURNING id, text, author
-                """,
-                (text, author)
-            )
-            quote = cursor.fetchone()
+    try:
+        connection = get_connection()
 
-    connection.close()
+        with connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    INSERT INTO quotes (text, author)
+                    VALUES (%s, %s)
+                    RETURNING id, text, author
+                    """,
+                    (text, author)
+                )
+                quote = cursor.fetchone()
 
-    return jsonify({
-        "id": quote[0],
-        "text": quote[1],
-        "author": quote[2]
-    }), 201
+        return jsonify({
+            "id": quote[0],
+            "text": quote[1],
+            "author": quote[2]
+        }), 201
 
+    except psycopg2.Error:
+        app.logger.exception("Database error while saving quote")
+        return jsonify({
+            "error": "Database error. Could not save the quote."
+        }), 500
 
+    finally:
+        if connection is not None:
+            connection.close()
 @app.route("/health", methods=["GET"])
 def health():
     try:
