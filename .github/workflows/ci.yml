@@ -43,4 +43,15 @@ jobs:
         run: docker compose config --quiet
 
       - name: Build Docker Images
-        run: docker compose build
+        run: docker compose build quotes-api web
+
+      - name: Login to Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push Images to Docker Hub
+        if: github.event_name == 'push'
+        run: docker compose push quotes-api web
