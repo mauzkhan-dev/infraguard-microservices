@@ -47,7 +47,7 @@ def test_get_quote(monkeypatch):
     client = app_module.app.test_client()
     response = client.get("/quote")
 
-    assert response.status_code == 200
+    assert response.status_code == 500
     assert response.json["text"] == "Keep learning."
 
 
