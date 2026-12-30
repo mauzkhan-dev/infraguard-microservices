@@ -1,0 +1,30 @@
+
+name: InfraGuard CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Validate and Build
+    runs-on: ubuntu-latest
+
+    env:
+      POSTGRES_DB: quotesdb
+      POSTGRES_USER: quotesuser
+      POSTGRES_PASSWORD: test_password
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Build Docker Images
+        run: docker compose build
