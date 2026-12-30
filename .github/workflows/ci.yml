@@ -55,3 +55,21 @@ jobs:
       - name: Push Images to Docker Hub
         if: github.event_name == 'push'
         run: docker compose push quotes-api web
+
+  deploy:
+    name: Deploy to AWS EC2
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy on EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd ~/infraguard
+            docker compose pull quotes-api web
+            docker compose up -d --no-build --remove-orphans
